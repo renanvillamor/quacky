@@ -9,7 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
-import { DuckMark } from '@/components/icons';
+import { BrandDuck } from '@/components/BrandDuck';
 import { useTheme } from '@/lib/theme/ThemeProvider';
 
 interface ProgressRingProps {
@@ -90,21 +90,8 @@ export function ProgressRing({ progress, size, reached, children }: ProgressRing
           />
         )}
       </Svg>
-      <View
-        pointerEvents="none"
-        style={{
-          position: 'absolute',
-          left: duckX,
-          top: duckY,
-          width: DUCK,
-          height: DUCK,
-          borderRadius: DUCK / 2,
-          backgroundColor: colors.duckPond,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <DuckMark color={colors.duck} size={18} />
+      <View pointerEvents="none" style={{ position: 'absolute', left: duckX, top: duckY }}>
+        <BrandDuck size={DUCK} round />
       </View>
       {/* Keep the timer inside the ring so long times shrink instead of touching it. */}
       {children !== undefined && <View style={{ alignItems: 'center', width: r * 2 - STROKE * 2 - 48 }}>{children}</View>}

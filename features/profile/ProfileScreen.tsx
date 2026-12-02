@@ -137,7 +137,7 @@ export function ProfileScreen() {
       <ListGroup title="App">
         <ListRow
           title="Version"
-          value={`${Application.nativeApplicationVersion ?? '–'} (${Application.nativeBuildVersion ?? '–'})`}
+          value={Application.nativeApplicationVersion ?? '–'}
         />
         <UpdateRow />
       </ListGroup>

@@ -1,7 +1,8 @@
 /**
  * Quacky design tokens. "A still pond": misty neutrals tinted toward the brand's
- * deep teal, and one accent, a pond teal tuned per theme for contrast. The duck's
- * yellow appears only as the brand duck itself.
+ * deep teal, and one accent per theme: a pond teal in light mode, periwinkle in dark
+ * mode (where a teal accent would sink into the teal surfaces). The duck's yellow
+ * appears only as the brand duck itself.
  *
  * Components must read colors from `useTheme().colors`, never hard-code them.
  */
@@ -56,13 +57,17 @@ const light: Palette = {
   duckPond: '#094747',
 };
 
+// In dark mode the accent is periwinkle: a teal accent blended into the teal surfaces.
+// Blue-violet keeps the calm, self-control feel (no appetite or warning cues, unlike
+// yellow) while being a clearly different hue from the cards. The tint (secondary
+// buttons, selected chips, slip-free cells) is a deep indigo; periwinkle on it is 5.9:1.
 const dark: Palette = {
   pondmist: '#0C1C1B',
   shell: '#132928',
   reed: '#E4EEEC',
   silt: '#9AAFAC',
-  speculum: '#28B4B0',
-  speculumTint: '#173F3D',
+  speculum: '#A9B8FF',
+  speculumTint: '#2C3866',
   onSpeculum: '#0C1C1B',
   divider: '#20393A',
   danger: '#E59A97',
