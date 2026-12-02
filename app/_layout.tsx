@@ -31,6 +31,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootStack() {
   const { scheme, colors } = useTheme();
+  const updateSheetOpen = useUpdateStore((s) => s.sheetOpen);
   useAuthBootstrap();
 
   // Check GitHub for a newer APK on launch, at most every 6 hours (brief §7).
@@ -53,7 +54,8 @@ function RootStack() {
         <Stack.Screen name="auth/sign-in" options={{ presentation: 'modal' }} />
         <Stack.Screen name="auth/merge" options={{ gestureEnabled: false }} />
       </Stack>
-      <UpdateSheet />
+      {/* Mounted only while open: a sheet mounted hidden at launch can miss its present() and never show. */}
+      {updateSheetOpen && <UpdateSheet />}
     </>
   );
 }

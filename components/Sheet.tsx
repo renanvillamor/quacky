@@ -33,7 +33,7 @@ const FULL = ['100%'];
  * A bottom sheet that sizes to its content. The content container is a
  * BottomSheetView: with enableDynamicSizing, a BottomSheetScrollView here measured
  * as zero height and the sheet never appeared. Long content scrolls inside its own
- * BottomSheetScrollView with a max height (see UpdateSheet). Drag down, tap outside, or press the
+ * scroll view with a max height (see UpdateSheet). Drag down, tap outside, or press the
  * hardware back button to close it, unless `dismissible` is false.
  */
 export function Sheet({ visible, onClose, title, children, dismissible = true, fullHeight }: SheetProps) {

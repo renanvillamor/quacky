@@ -1,5 +1,5 @@
-import { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import { Button } from '@/components/Button';
 import { Markdown } from '@/components/Markdown';
@@ -44,10 +44,11 @@ export function UpdateSheet() {
       {s.release && (
         <>
           {s.release.notes ? (
-            // The sheet sizes to its content, so long notes scroll inside their own area.
-            <BottomSheetScrollView style={{ maxHeight: 320, marginBottom: space.xl }}>
+            // The sheet sizes to its content, so long notes scroll inside their own area. A plain
+            // ScrollView: a BottomSheetScrollView here threw off the sheet's height and hid the buttons.
+            <ScrollView style={{ maxHeight: 320, marginBottom: space.xl }} nestedScrollEnabled>
               <Markdown source={s.release.notes} />
-            </BottomSheetScrollView>
+            </ScrollView>
           ) : (
             <Text tone="silt" style={{ marginBottom: space.xl }}>
               A new version is available.
