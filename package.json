@@ -61,7 +61,9 @@
     "test:watch": "jest --watch",
     "gen:types": "supabase gen types typescript --linked > lib/supabase/database.types.ts",
     "test:unit": "jest",
-    "test:sql": "tsx --test __tests__/sql/*.test.ts"
+    "test:sql": "tsx --test __tests__/sql/*.test.ts",
+    "android:apk": "node scripts/build-local-android.js",
+    "android:apk-release": "node scripts/build-local-android.js release"
   },
   "private": true,
   "jest": {

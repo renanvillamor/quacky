@@ -12,13 +12,17 @@ Profile → Check for updates), downloads the `.apk`, and opens Android's instal
    - `expo.android.versionCode`: a whole number, **always higher than the last release**. Android refuses
      to install an update whose `versionCode` isn't higher than the installed one.
 
-2. **Build the APK** with EAS (profile `release` in `eas.json` builds an APK, not an AAB):
+2. **Build the APK** locally:
 
    ```sh
-   npx eas-cli@latest build --profile release --platform android
+   npx expo prebuild --platform android --clean   # after app.json or plugin changes
+   npm run android:apk-release
    ```
 
-   Download the `.apk` when the build finishes.
+   The signed APK lands in `android/app/build/outputs/apk/release/Quacky-vX.Y.Z-release.apk`.
+   After a clean prebuild, recreate `android/local.properties` with
+   `sdk.dir=C\:/Users/ASUS/AppData/Local/Android/Sdk`: the system `ANDROID_HOME` points at an older SDK
+   without the platform this app needs.
 
 3. **Publish a GitHub Release**:
    - Tag: `vX.Y.Z` matching `expo.version` (e.g. `v1.2.0`). Tags that don't look like `vX.Y.Z` are ignored.
@@ -35,19 +39,13 @@ Profile → Check for updates), downloads the `.apk`, and opens Android's instal
 the signatures match. Lose the key and nobody can update; they'd have to uninstall (losing guest data) and
 install again.
 
-EAS creates and stores the key on the first build. Back it up now:
-
-```sh
-npx eas-cli@latest credentials --platform android
-```
-
-Choose the `release` build profile → **Keystore** → **Download existing keystore**. This saves the `.jks`
-file and prints its passwords. Store both in a password manager or another safe place outside the repo
-(`*.jks`, `*.keystore` and `credentials.json` are git-ignored on purpose).
-
-- Never let EAS generate a new keystore for an app that's already released.
-- If you ever build locally, use that same keystore (`eas credentials` can also switch to a local
-  `credentials.json` that points at it).
+- The key is `C:/Users/ASUS/.quacky/release.keystore` (alias `quacky-release`, created 2026-12-02).
+- Its location and passwords are in `~/.gradle/gradle.properties` as `QUACKY_RELEASE_STORE_FILE`,
+  `QUACKY_RELEASE_KEY_ALIAS`, `QUACKY_RELEASE_STORE_PASSWORD` and `QUACKY_RELEASE_KEY_PASSWORD`.
+- `plugins/withReleaseSigning.js` points release builds at it. Without those properties the release APK comes
+  out **unsigned**; it never falls back to the public debug key.
+- **Back up the keystore file and the passwords** somewhere safe outside this PC and outside the repo
+  (`*.jks`, `*.keystore` and `credentials.json` are git-ignored on purpose).
 - The development build is signed with a different (debug) key, so a release APK can't install over a
   development build. Uninstall the development build first when testing a release.
 
