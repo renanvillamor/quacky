@@ -39,3 +39,13 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# real env values (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# EAS credentials / keystores
+credentials.json
+*.jks
+*.keystore
